@@ -8,15 +8,33 @@ void main() {
 }
 
 
-class CapsulaApp extends StatelessWidget {
+class CapsulaApp extends StatefulWidget {
   const CapsulaApp({super.key});
 
+  @override
+  State<CapsulaApp> createState() => _CapsulaAppState();
+}
+
+class _CapsulaAppState extends State<CapsulaApp> {
+  ThemeMode _themeMode = ThemeMode.dark;
+
+  void alterarTema(ThemeMode novoTema) {
+    setState(() {
+      _themeMode = novoTema;
+    });
+  }
+  
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Cápsula',
       theme: temaClaro,
-      home: const LayoutPrincipal(),
+      darkTheme: temaEscuro,
+      themeMode: _themeMode,
+      home: LayoutPrincipal(
+        themeMode: _themeMode,
+        onAlterarTema: alterarTema,
+      ),
     );
   }
 }

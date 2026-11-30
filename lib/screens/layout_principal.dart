@@ -4,7 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:a3_usabilidade/capsula.dart';
 
 class LayoutPrincipal extends StatefulWidget {
-  const LayoutPrincipal({super.key});
+  const LayoutPrincipal({
+    super.key,
+    required this.themeMode,
+    required this.onAlterarTema,
+  });
+
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onAlterarTema;
 
   @override
   State<LayoutPrincipal> createState() => _LayoutPrincipalState();
@@ -235,6 +242,17 @@ class _LayoutPrincipalState extends State<LayoutPrincipal> {
       ),
     );
   }
+
+  Future<void> abrirConfiguracoes() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => Configuracoes(
+          themeMode: widget.themeMode,
+          onAlterarTema: widget.onAlterarTema,
+        ),
+      ),
+    );
+  }
   
   @override
   Widget build(BuildContext context) {
@@ -248,6 +266,15 @@ class _LayoutPrincipalState extends State<LayoutPrincipal> {
           height: 42,
         ),
         centerTitle: true,
+        leading: IconButton.outlined(
+          icon: Icon(
+            Icons.settings,
+          ),
+          tooltip: 'Configurações',
+          color: theme.colorScheme.tertiary,
+          hoverColor: theme.colorScheme.primary,
+          onPressed: abrirConfiguracoes,
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         onDestinationSelected: (int index) {

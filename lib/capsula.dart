@@ -1,6 +1,7 @@
 export 'data/campo_projeto.dart';
 export 'data/ideia.dart';
 export 'data/projeto.dart';
+export 'screens/configuracoes.dart';
 export 'screens/criar_ideia.dart';
 export 'screens/criar_projeto.dart';
 export 'screens/historico_ideias.dart';
