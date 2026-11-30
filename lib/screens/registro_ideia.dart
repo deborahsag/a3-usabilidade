@@ -356,6 +356,7 @@ class _RegistroIdeiaState extends State<RegistroIdeia> {
                           IconButton(
                             onPressed: editarTitulo,
                             icon: const Icon(Icons.edit),
+                            color: theme.colorScheme.onSurfaceVariant,
                             tooltip: 'Editar título',
                           ),
                         ],
