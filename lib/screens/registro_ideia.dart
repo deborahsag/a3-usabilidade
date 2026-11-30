@@ -369,44 +369,17 @@ class _RegistroIdeiaState extends State<RegistroIdeia> {
                         style: theme.textTheme.bodySmall
                       ),
                       const SizedBox(height: 50),
-                      Row(
-                        children: [
-                          Icon(
-                            NotificacaoHelper.icone(ideia.notificacao),
-                            color: NotificacaoHelper.cor(ideia.notificacao, theme),
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Notificações',
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const Spacer(),
-                          DropdownButton<int>(
-                            value: ideia.notificacao,
-                            isDense: true,
-                            underline: const SizedBox.shrink(),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: NotificacaoHelper.cor(
-                                ideia.notificacao,
-                                theme,
-                              ),
-                            ),
-                            iconEnabledColor: NotificacaoHelper.cor(
-                              ideia.notificacao,
-                              theme,
-                            ),
-                            items: NotificacaoHelper.opcoes(theme),
-                            onChanged: (valor) {
-                              if (valor == null) return;
-
-                              setState(() {
-                                ideia = ideia.copyWith(notificacao: valor);
-                              });
-                            }
-                          ),
-                        ]
+                      
+                      //Notificações
+                      DropdownNotificacao(
+                        notificacao: ideia.notificacao,
+                        onChanged: (valor) {
+                          setState(() {
+                            ideia = ideia.copyWith(notificacao: valor);
+                          });
+                        },
                       ),
+                      
                       const SizedBox(height: 50),
                       Center(
                         child: Column(

@@ -21,4 +21,5 @@ export 'widgets/card_checklist.dart';
 export 'widgets/card_ideia.dart';
 export 'widgets/card_projeto.dart';
 export 'widgets/card_texto.dart';
+export 'widgets/dropdown_notificacao.dart';
 export 'widgets/historico.dart';

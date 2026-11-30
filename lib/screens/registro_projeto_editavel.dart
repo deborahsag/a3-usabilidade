@@ -400,44 +400,16 @@ class _RegistroProjetoEditavelState extends State<RegistroProjetoEditavel> {
                           ],
                         ),
                         const SizedBox(height: 50),
-                        Row(
-                          children: [
-                            Icon(
-                              NotificacaoHelper.icone(projeto.notificacao),
-                              color: NotificacaoHelper.cor(projeto.notificacao, theme),
-                              size: 20,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Notificações',
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            const Spacer(),
-                            DropdownButton<int>(
-                              value: projeto.notificacao,
-                              isDense: true,
-                              underline: const SizedBox.shrink(),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: NotificacaoHelper.cor(
-                                  projeto.notificacao,
-                                  theme,
-                                ),
-                              ),
-                              iconEnabledColor: NotificacaoHelper.cor(
-                                projeto.notificacao,
-                                theme,
-                              ),
-                              items: NotificacaoHelper.opcoes(theme),
-                              onChanged: (valor) {
-                                if (valor == null) return;
-
-                                setState(() {
-                                  projeto = projeto.copyWith(notificacao: valor);
-                                });
-                              }
-                            ),
-                          ]
+                        // Notificações
+                        DropdownNotificacao(
+                          notificacao: projeto.notificacao,
+                          onChanged: (valor) {
+                            setState(() {
+                              projeto = projeto.copyWith(notificacao: valor);
+                            });
+                          },
                         ),
+
                         const SizedBox(height: 50),
                         Center(
                           child: Column(

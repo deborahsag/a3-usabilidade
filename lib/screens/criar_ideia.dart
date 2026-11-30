@@ -177,46 +177,13 @@ class _CriarIdeiaState extends State<CriarIdeia> {
                         const SizedBox(height: 24),
 
                         // Notificações
-                        Row(
-                          children: [
-                            Icon(
-                              NotificacaoHelper.icone(notificacao),
-                              color: NotificacaoHelper.cor(
-                                notificacao,
-                                theme,
-                              ),
-                              size: 20,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Notificações',
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            const Spacer(),
-                            DropdownButton<int>(
-                              value: notificacao,
-                              isDense: true,
-                              underline: const SizedBox.shrink(),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: NotificacaoHelper.cor(
-                                  notificacao,
-                                  theme,
-                                ),
-                              ),
-                              iconEnabledColor: NotificacaoHelper.cor(
-                                notificacao,
-                                theme,
-                              ),
-                              items: NotificacaoHelper.opcoes(theme),
-                              onChanged: (valor) {
-                                if (valor == null) return;
-
-                                setState(() {
-                                  notificacao = valor;
-                                });
-                              },
-                            ),
-                          ],
+                        DropdownNotificacao(
+                          notificacao: notificacao,
+                          onChanged: (valor) {
+                            setState(() {
+                              notificacao = valor;
+                            });
+                          },
                         ),
 
                         const SizedBox(height: 40),
