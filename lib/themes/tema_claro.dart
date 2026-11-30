@@ -6,28 +6,28 @@ final ThemeData temaClaro = ThemeData(
 
   colorScheme: const ColorScheme.light(
     // Cores principais
-    primary: Color(0xFF2978FF),
+    primary: Color(0xFF3269B8),
     onPrimary: Color(0xFFFFFFFF),
 
-    secondary: Color(0xFFFF1744),
+    secondary: Color(0xFFC43250),
     onSecondary: Color(0xFFFFFFFF),
 
-    tertiary: Color(0xFFC49A00),
+    tertiary: Color(0xFF8A6D00),
     onTertiary: Color(0xFFFFFFFF),
 
     // Superfícies
     surface: Color(0xFFFFFFFF),
     onSurface: Color(0xFF171A21),
     onSurfaceVariant: Color(0xFF555E6B),
-    surfaceContainerHighest: Color(0xFFE9EDF3),
+    surfaceContainerHighest: Color(0xFFEDF0F5),
 
     // Erros
-    error: Color(0xFFFF1744),
+    error: Color(0xFFC43250),
     onError: Color(0xFFFFFFFF),
 
     // Bordas
-    outline: Color(0xFFB0B7C3),
-    outlineVariant: Color(0xFFB0B7C3),
+    outline: Color(0xFF7C8796),
+    outlineVariant: Color(0xFF7C8796),
   ),
 
   // Fundo das páginas
@@ -41,11 +41,11 @@ final ThemeData temaClaro = ThemeData(
     filled: true,
     fillColor: const Color(0xFFFFFFFF),
     hintStyle: const TextStyle(
-      color: Color(0xFF737D8C),
+      color: Color(0xFF626C7A),
     ),
     enabledBorder: OutlineInputBorder(
       borderSide: const BorderSide(
-        color: Color(0xFFB0B7C3),
+        color: Color(0xFF7C8796),
       ),
       borderRadius: BorderRadius.circular(12),
     ),
