@@ -27,6 +27,7 @@ class PaginaInicial extends StatelessWidget {
               child: const Icon(
                 Icons.add,
                 size: 128,
+                applyTextScaling: false,
               ),
             ),
           ),

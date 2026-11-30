@@ -279,8 +279,15 @@ class _RegistroProjetoEditavelState extends State<RegistroProjetoEditavel> {
       child: Scaffold(
         appBar: AppBar(
           title: Text('Editar projeto'),
-          leading: BackButton(
-            color: theme.colorScheme.tertiary,
+          leading: IconTheme(
+            data: IconThemeData(
+              color: theme.colorScheme.tertiary,
+              size: 24,
+              applyTextScaling: false,
+            ),
+            child: BackButton(
+              color: theme.colorScheme.tertiary,
+            ),
           ),
         ),
         body: LayoutBuilder(

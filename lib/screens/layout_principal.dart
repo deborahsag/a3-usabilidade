@@ -273,39 +273,99 @@ class _LayoutPrincipalState extends State<LayoutPrincipal> {
         ),
         centerTitle: true,
         leading: IconButton.outlined(
-          icon: Icon(
-            Icons.settings,
+          icon: IconTheme(
+            data: const IconThemeData(
+              applyTextScaling: false,
+            ),
+            child: Icon(
+              Icons.settings,
+              color: theme.colorScheme.tertiary,
+              size: 24,
+            ),
           ),
+          constraints: const BoxConstraints(
+            minWidth: 48,
+            minHeight: 48,
+            maxWidth: 48,
+            maxHeight: 48,
+          ),
+          padding: EdgeInsets.zero,
           tooltip: 'Configurações',
-          color: theme.colorScheme.tertiary,
-          hoverColor: theme.colorScheme.primary,
+          hoverColor: theme.colorScheme.primary.withValues(alpha: 0.2),
           onPressed: abrirConfiguracoes,
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (int index) {
-          setState(() {
-            currentPageIndex = index;
-          });
-        },
-        indicatorColor: theme.colorScheme.primary,
-        selectedIndex: currentPageIndex,
-        destinations: const <Widget>[
-          NavigationDestination(
-            selectedIcon: Icon(Icons.home),
-            icon: Icon(Icons.home_outlined),
-            label: 'Página Inicial',
+
+      bottomNavigationBar: MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(1.0),
+        ),
+        child: NavigationBarTheme(
+          data: NavigationBarThemeData(
+            // Altura do componente
+            height: 80 * widget.escalaTexto,
+
+            // Ícones
+            iconTheme: WidgetStateProperty.resolveWith((estados) {
+              return IconThemeData(
+                size: 24 * widget.escalaTexto,
+                applyTextScaling: false,
+                color: estados.contains(WidgetState.selected)
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.onSurfaceVariant,
+              );
+            }),
+
+            // Rótulos
+            labelTextStyle: WidgetStateProperty.resolveWith((estados) {
+              return TextStyle(
+                fontSize: 12 * widget.escalaTexto,
+                fontWeight: estados.contains(WidgetState.selected)
+                    ? FontWeight.bold
+                    : FontWeight.normal,
+                color: estados.contains(WidgetState.selected)
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.onSurfaceVariant,
+              );
+            }),
+
+            // Indicador de seleção
+            indicatorColor: theme.colorScheme.primary.withValues(alpha: 0.2),
+            indicatorShape: const StadiumBorder(),
+
+            // Espaçamento dos rótulos
+            labelPadding: EdgeInsets.only(top: 4 * widget.escalaTexto),
+
+            // Comportamento dos rótulos
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           ),
-          NavigationDestination(
-            icon: Icon(Icons.tips_and_updates),
-            label: 'Ideias',
+          child: NavigationBar(
+            onDestinationSelected: (int index) {
+              setState(() {
+                currentPageIndex = index;
+              });
+            },
+            selectedIndex: currentPageIndex,
+            destinations: const <Widget>[
+              NavigationDestination(
+                selectedIcon: Icon(Icons.home),
+                icon: Icon(Icons.home_outlined),
+                label: 'Página Inicial',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.tips_and_updates),
+                label: 'Ideias',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.folder_special),
+                label: 'Projetos',
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: Icon(Icons.folder_special),
-            label: 'Projetos',
-          ),
-        ],
+        ),
       ),
+      
+
       body: <Widget>[
 
         /// Página Inicial

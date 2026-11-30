@@ -76,4 +76,10 @@ final ThemeData temaEscuro = ThemeData(
     ),
     behavior: SnackBarBehavior.floating,
   ),
+
+  // Tamanho dos ícones
+  iconTheme: const IconThemeData(
+    size: 24,
+    applyTextScaling: true,
+  ),
 );

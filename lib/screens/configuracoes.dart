@@ -22,8 +22,15 @@ class Configuracoes extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Configurações'),
-        leading: BackButton(
-          color: theme.colorScheme.tertiary,
+        leading: IconTheme(
+          data: IconThemeData(
+            color: theme.colorScheme.tertiary,
+            size: 24,
+            applyTextScaling: false,
+          ),
+          child: BackButton(
+            color: theme.colorScheme.tertiary,
+          ),
         ),
       ),
       body: ListView(
@@ -63,6 +70,8 @@ class Configuracoes extends StatelessWidget {
               ],
             ),
           ),
+
+          const SizedBox(height: 20),
 
           // Acessibilidade
           Text(

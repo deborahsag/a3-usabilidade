@@ -23,7 +23,7 @@ class CardProjeto extends StatelessWidget {
         splashColor: theme.colorScheme.tertiary,
         onTap: onTap,
         child: SizedBox(
-          height: 214,
+          height: 230,
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -34,7 +34,6 @@ class CardProjeto extends StatelessWidget {
                     Icon(
                       NotificacaoHelper.icone(projeto.notificacao),
                       color: NotificacaoHelper.cor(projeto.notificacao, theme),
-                      size: 20,
                     ),
                     const SizedBox(width: 8),
                     Text(NotificacaoHelper.texto(projeto.notificacao)),

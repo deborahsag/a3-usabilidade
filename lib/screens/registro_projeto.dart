@@ -182,9 +182,16 @@ class _RegistroProjetoState extends State<RegistroProjeto> {
       child: Scaffold(
         appBar: AppBar(
           title: Text('Detalhes do projeto'),
-          leading: BackButton(
-            color: theme.colorScheme.tertiary,
-            onPressed: salvarEVoltar,
+          leading: IconTheme(
+            data: IconThemeData(
+              color: theme.colorScheme.tertiary,
+              size: 24,
+              applyTextScaling: false,
+            ),
+            child: BackButton(
+              color: theme.colorScheme.tertiary,
+              onPressed: salvarEVoltar,
+            ),
           ),
         ),
         body: LayoutBuilder(

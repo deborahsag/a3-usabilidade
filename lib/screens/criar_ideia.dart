@@ -131,8 +131,15 @@ class _CriarIdeiaState extends State<CriarIdeia> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Nova ideia'),
-          leading: BackButton(
-            color: theme.colorScheme.tertiary,
+          leading: IconTheme(
+            data: IconThemeData(
+              color: theme.colorScheme.tertiary,
+              size: 24,
+              applyTextScaling: false,
+            ),
+            child: BackButton(
+              color: theme.colorScheme.tertiary,
+            ),
           ),
         ),
         body: LayoutBuilder(

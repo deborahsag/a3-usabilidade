@@ -316,10 +316,16 @@ class _RegistroIdeiaState extends State<RegistroIdeia> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Detalhes da ideia'),
-        leading: BackButton(
-          color: theme.colorScheme.tertiary,
-          onPressed: salvando ? null : salvarAlteracoes,
-
+        leading: IconTheme(
+          data: IconThemeData(
+            color: theme.colorScheme.tertiary,
+            size: 24,
+            applyTextScaling: false,
+          ),
+          child: BackButton(
+            color: theme.colorScheme.tertiary,
+            onPressed: salvando ? null : salvarAlteracoes,
+          ),
         ),
       ),
       body: LayoutBuilder(

@@ -33,7 +33,6 @@ class DropdownNotificacao extends StatelessWidget {
               notificacao,
               theme,
             ),
-            size: 24,
           ),
           const SizedBox(width: 8),
           Text(
