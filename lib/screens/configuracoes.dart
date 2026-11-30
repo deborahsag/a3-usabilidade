@@ -6,10 +6,14 @@ class Configuracoes extends StatelessWidget {
     super.key,
     required this.themeMode,
     required this.onAlterarTema,
+    required this.escalaTexto,
+    required this.onAlterarEscalaTexto,
   });
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onAlterarTema;
+  final double escalaTexto;
+  final ValueChanged<double> onAlterarEscalaTexto;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +29,8 @@ class Configuracoes extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+
+          // Tema          
           Text(
             'Aparência',
             style: theme.textTheme.titleLarge,
@@ -56,7 +62,43 @@ class Configuracoes extends StatelessWidget {
                 ),
               ],
             ),
-          )
+          ),
+
+          // Acessibilidade
+          Text(
+            'Acessibilidade',
+            style: theme.textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+
+          Text(
+            'Tamanho do texto',
+            style: theme.textTheme.titleMedium,
+          ),
+
+          RadioGroup<double>(
+            groupValue: escalaTexto,
+            onChanged: (double? valor) {
+              if (valor == null) return;
+              onAlterarEscalaTexto(valor);
+            },
+            child: const Column(
+              children: [
+                RadioListTile<double>(
+                  value: 1.0,
+                  title: Text('Padrão'),
+                ),
+                RadioListTile<double>(
+                  value: 1.5,
+                  title: Text('Médio'),
+                ),
+                RadioListTile<double>(
+                  value: 2.0,
+                  title: Text('Grande'),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

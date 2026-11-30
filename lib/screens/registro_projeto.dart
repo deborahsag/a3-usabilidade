@@ -209,12 +209,10 @@ class _RegistroProjetoState extends State<RegistroProjeto> {
                           style: theme.textTheme.headlineLarge,
                         ),
                         const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Text('Data de criação: '),
-                            Text(TimestampHelper.formatar(projeto.timestamp)),
-                          ]
-                        ),
+                        Text(
+                          'Data de criação: ${TimestampHelper.formatar(projeto.timestamp)}',
+                          softWrap: true,
+                        ),  
                         const SizedBox(height: 30),
                         Card(
                           color: theme.colorScheme.surface,

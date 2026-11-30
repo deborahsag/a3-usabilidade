@@ -8,10 +8,14 @@ class LayoutPrincipal extends StatefulWidget {
     super.key,
     required this.themeMode,
     required this.onAlterarTema,
+    required this.escalaTexto,
+    required this.onAlterarEscalaTexto,
   });
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onAlterarTema;
+  final double escalaTexto;
+  final ValueChanged<double> onAlterarEscalaTexto;
 
   @override
   State<LayoutPrincipal> createState() => _LayoutPrincipalState();
@@ -249,6 +253,8 @@ class _LayoutPrincipalState extends State<LayoutPrincipal> {
         builder: (context) => Configuracoes(
           themeMode: widget.themeMode,
           onAlterarTema: widget.onAlterarTema,
+          escalaTexto: widget.escalaTexto,
+          onAlterarEscalaTexto: widget.onAlterarEscalaTexto,
         ),
       ),
     );

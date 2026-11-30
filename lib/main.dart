@@ -16,11 +16,19 @@ class CapsulaApp extends StatefulWidget {
 }
 
 class _CapsulaAppState extends State<CapsulaApp> {
+  // Tema e acessibilidade
   ThemeMode _themeMode = ThemeMode.dark;
+  double _escalaTexto = 1.0;
 
   void alterarTema(ThemeMode novoTema) {
     setState(() {
       _themeMode = novoTema;
+    });
+  }
+
+  void alterarEscalaTexto(double novaEscala) {
+    setState (() {
+      _escalaTexto = novaEscala;
     });
   }
   
@@ -31,9 +39,21 @@ class _CapsulaAppState extends State<CapsulaApp> {
       theme: temaClaro,
       darkTheme: temaEscuro,
       themeMode: _themeMode,
+      builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+
+        return MediaQuery(
+          data: mediaQuery.copyWith(
+            textScaler: TextScaler.linear(_escalaTexto),
+          ),
+          child: child!,
+        );
+      },
       home: LayoutPrincipal(
         themeMode: _themeMode,
         onAlterarTema: alterarTema,
+        escalaTexto: _escalaTexto,
+        onAlterarEscalaTexto: alterarEscalaTexto,
       ),
     );
   }
