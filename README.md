@@ -29,6 +29,6 @@ A proposta é que o _app_ sirva como uma cápsula do tempo, para que você lembr
     ```bash
     flutter run -d web-server --web-port 8080
     ```
-    O aplicativo executará em [http://localhost:8080](http://localhost:8080).
+    O aplicativo executará em [http://localhost:8080](http://localhost:8080). Use, de preferência, o Microsoft Edge para acessá-lo.
 
     _Observação: a porta 8080 foi escolhida arbitrariamente como convenção para conectar o back-end ao front-end. Caso por alguma razão o app deva ser executado em outra porta, será necessário mudar a variável de ambiente no outro repositório._
