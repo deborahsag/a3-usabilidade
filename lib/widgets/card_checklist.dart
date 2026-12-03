@@ -169,6 +169,7 @@ class _CardChecklistEditavelState extends State<CardChecklistEditavel> {
                   IconButton(
                     icon: const Icon(Icons.add),
                     onPressed: adicionarItem,
+                    color: theme.colorScheme.onSurface,
                   ),
                 ],
               ),
